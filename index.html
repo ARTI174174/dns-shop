@@ -2,13 +2,14 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Трактор DNS — разнос техники</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -17,60 +18,69 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            min-height: 100dvh;
             font-family: 'Arial', sans-serif;
+            padding: 10px;
         }
 
         .game-wrapper {
             background: #ff6b00;
-            padding: 20px;
+            padding: 15px;
             border-radius: 40px 40px 20px 20px;
             border: 4px solid white;
             box-shadow: 0 15px 0 #b24400;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
         }
 
         .score-panel {
             background: #1a1a1a;
-            padding: 10px 20px;
+            padding: 10px 15px;
             border-radius: 50px;
             margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border: 2px solid #ffaa33;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .dns-badge {
             background: white;
             color: #ff6b00;
             font-weight: 900;
-            font-size: 24px;
-            padding: 5px 25px;
+            font-size: clamp(18px, 5vw, 24px);
+            padding: 5px 15px;
             border-radius: 40px;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
+            white-space: nowrap;
         }
 
         .score-box {
             background: #ffaa33;
-            padding: 8px 30px;
+            padding: 8px 20px;
             border-radius: 40px;
-            font-size: 28px;
+            font-size: clamp(20px, 6vw, 28px);
             font-weight: bold;
             color: #1a1a1a;
             box-shadow: inset 0 -3px 0 #b27200;
+            white-space: nowrap;
         }
 
         .lives-container {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             background: #333;
-            padding: 8px 20px;
+            padding: 8px 15px;
             border-radius: 30px;
             border: 2px solid #ffaa33;
         }
 
         .heart {
             color: #ff3333;
-            font-size: 24px;
+            font-size: clamp(18px, 5vw, 24px);
             filter: drop-shadow(0 2px 2px black);
         }
 
@@ -85,22 +95,27 @@
             background: #ffedd4;
             border-radius: 20px;
             border: 5px solid #b24400;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 800/500;
+            touch-action: none;
         }
 
         .controls {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             margin-top: 20px;
+            flex-wrap: wrap;
         }
 
         .arrow-btn {
             background: #1a1a1a;
             border: none;
             color: #ff6b00;
-            font-size: 40px;
-            width: 80px;
-            height: 80px;
+            font-size: clamp(30px, 8vw, 40px);
+            width: clamp(70px, 15vw, 80px);
+            height: clamp(70px, 15vw, 80px);
             border-radius: 50%;
             cursor: pointer;
             border: 3px solid #ffaa33;
@@ -109,6 +124,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            user-select: none;
         }
 
         .arrow-btn:active {
@@ -120,13 +138,15 @@
             background: #333;
             color: white;
             border: none;
-            padding: 0 30px;
+            padding: 0 25px;
             border-radius: 50px;
-            font-size: 20px;
+            font-size: clamp(16px, 4vw, 20px);
             font-weight: bold;
             cursor: pointer;
             border: 2px solid #ff6b00;
             box-shadow: 0 5px 0 #111;
+            touch-action: manipulation;
+            white-space: nowrap;
         }
 
         .restart-btn:active {
@@ -140,40 +160,68 @@
             padding: 10px 20px;
             border-radius: 30px;
             font-weight: bold;
-            font-size: 18px;
+            font-size: clamp(16px, 4vw, 18px);
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
         }
 
         .game-over-message {
-            position: absolute;
+            position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.9);
             color: white;
             padding: 20px 40px;
             border-radius: 50px;
-            font-size: 32px;
+            font-size: clamp(24px, 6vw, 32px);
             font-weight: bold;
             border: 3px solid #ff6b00;
             display: none;
             z-index: 1000;
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
         }
 
         .sound-control {
-            position: absolute;
-            top: 120px;
-            right: 40px;
+            position: fixed;
+            top: 20px;
+            right: 20px;
             background: #333;
             color: white;
-            padding: 10px;
+            padding: 12px;
             border-radius: 50%;
             cursor: pointer;
             font-size: 24px;
             border: 2px solid #ffaa33;
             z-index: 1000;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+            
+            .game-wrapper {
+                padding: 10px;
+            }
+            
+            .score-panel {
+                padding: 8px 12px;
+            }
+            
+            .controls {
+                gap: 10px;
+            }
         }
     </style>
 </head>
@@ -230,11 +278,11 @@
     let frameCount = 0;
     let soundEnabled = true;
 
-    // Трактор (будет заменен картинкой)
+    // Трактор
     let tractor = {
         x: 350,
         y: 420,
-        width: 70,  // Немного увеличим для картинки
+        width: 70,
         height: 50,
         speed: 7
     };
@@ -253,7 +301,7 @@
     // Скорость движения полок
     let shelfSpeed = 2.5;
 
-    // Звуки
+    // Звуки (ВСЕ ФАЙЛЫ В ОДНОЙ ПАПКЕ!)
     let sounds = {
         gameOver: null,
         scream: null,
@@ -261,38 +309,59 @@
         tractor: null
     };
 
-    // Изображение трактора
+    // Изображение трактора (В ОДНОЙ ПАПКЕ!)
     let tractorImage = new Image();
     let imageLoaded = false;
 
-    // Загрузка изображения трактора
-    tractorImage.onload = function() {
-        imageLoaded = true;
-        console.log('Трактор загружен');
-    };
-    tractorImage.onerror = function() {
-        console.log('Не удалось загрузить трактор, используем рисованный');
-        imageLoaded = false;
-    };
-    // Путь к изображению трактора
-    tractorImage.src = 'C:\\Users\\Artem\\Desktop\\ДНС\\трактор.png';
+    // Загрузка изображения трактора (ищем разные варианты имени)
+    function loadTractorImage() {
+        // Пробуем разные варианты имени файла
+        const possibleNames = [
+            'трактор.png',
+            'Трактор.png',
+            'tractor.png',
+            'Tractor.png',
+            'трактор.PNG',
+            'Трактор.PNG',
+            'tractor.PNG'
+        ];
+        
+        let currentTry = 0;
+        
+        function tryNext() {
+            if (currentTry >= possibleNames.length) {
+                console.log('Не удалось загрузить трактор, используем рисованный');
+                imageLoaded = false;
+                return;
+            }
+            
+            tractorImage.src = possibleNames[currentTry];
+            currentTry++;
+        }
+        
+        tractorImage.onload = function() {
+            console.log('✅ Трактор загружен:', tractorImage.src);
+            imageLoaded = true;
+        };
+        
+        tractorImage.onerror = function() {
+            console.log('❌ Не удалось загрузить:', tractorImage.src);
+            tryNext();
+        };
+        
+        tryNext();
+    }
+    
+    loadTractorImage();
 
-    // Функция инициализации звуков
+    // Функция инициализации звуков (ВСЕ В ОДНОЙ ПАПКЕ)
     function initSounds() {
         try {
-            // Пути к звукам
-            const soundPaths = {
-                gameOver: 'C:\\Users\\Artem\\Desktop\\ДНС\\звуки\\игра окончена.m4a',
-                scream: 'C:\\Users\\Artem\\Desktop\\ДНС\\звуки\\крик.mp3',
-                song: 'C:\\Users\\Artem\\Desktop\\ДНС\\звуки\\песня.mp3',
-                tractor: 'C:\\Users\\Artem\\Desktop\\ДНС\\звуки\\Трактор.mp3'
-            };
-
-            // Создаем аудио элементы
-            sounds.gameOver = new Audio(soundPaths.gameOver);
-            sounds.scream = new Audio(soundPaths.scream);
-            sounds.song = new Audio(soundPaths.song);
-            sounds.tractor = new Audio(soundPaths.tractor);
+            // Создаем аудио элементы (все файлы в корне)
+            sounds.gameOver = new Audio('игра окончена.m4a');
+            sounds.scream = new Audio('крик.mp3');
+            sounds.song = new Audio('песня.mp3');
+            sounds.tractor = new Audio('Трактор.mp3');
 
             // Настройка фоновой музыки
             sounds.song.loop = true;
@@ -307,7 +376,7 @@
                 if (sound) {
                     sound.load();
                     sound.addEventListener('error', (e) => {
-                        console.log('Ошибка загрузки звука:', e);
+                        console.log('Ошибка загрузки звука:', sound.src);
                     });
                 }
             });
@@ -326,15 +395,14 @@
         if (sound) {
             try {
                 if (soundName === 'song' || soundName === 'tractor') {
-                    sound.play().catch(e => console.log('Автовоспроизведение заблокировано:', e));
+                    sound.play().catch(e => console.log('Автовоспроизведение заблокировано'));
                 } else {
-                    // Для остальных звуков создаем копию для одновременного воспроизведения
                     const soundCopy = new Audio(sound.src);
                     soundCopy.volume = soundName === 'scream' ? 0.7 : 1;
-                    soundCopy.play().catch(e => console.log('Не удалось воспроизвести звук:', e));
+                    soundCopy.play().catch(e => console.log('Не удалось воспроизвести звук'));
                 }
             } catch (e) {
-                console.log('Ошибка воспроизведения:', e);
+                console.log('Ошибка воспроизведения');
             }
         }
     }
@@ -350,14 +418,14 @@
     }
 
     // Переключение звука
-    soundToggle.addEventListener('click', () => {
+    soundToggle.addEventListener('click', (e) => {
+        e.preventDefault();
         soundEnabled = !soundEnabled;
         soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
         
         if (!soundEnabled) {
             stopAllSounds();
         } else if (gameActive) {
-            // Возобновляем фоновую музыку если игра активна
             playSound('song');
             if (leftPressed || rightPressed) {
                 playSound('tractor');
@@ -481,7 +549,6 @@
                     lives--;
                     updateLives();
                     
-                    // Звук крика
                     playSound('scream');
                     
                     canvas.style.backgroundColor = '#ff9999';
@@ -493,7 +560,6 @@
                         gameActive = false;
                         gameOverMessage.style.display = 'block';
                         
-                        // Останавливаем все звуки и играем Game Over
                         stopAllSounds();
                         playSound('gameOver');
                     }
@@ -523,7 +589,6 @@
     // Движение трактора
     function moveTractor() {
         if (!gameActive) {
-            // Останавливаем звук трактора
             if (sounds.tractor) {
                 sounds.tractor.pause();
             }
@@ -539,7 +604,6 @@
             tractor.x += tractor.speed;
         }
         
-        // Управление звуком трактора
         const isMoving = leftPressed || rightPressed;
         
         if (isMoving && !wasMoving && gameActive) {
@@ -602,7 +666,7 @@
     function drawTractor() {
         ctx.save();
         
-        if (imageLoaded && tractorImage.complete) {
+        if (imageLoaded && tractorImage.complete && tractorImage.naturalWidth > 0) {
             // Рисуем загруженное изображение
             ctx.shadowColor = '#333';
             ctx.shadowBlur = 15;
@@ -808,10 +872,63 @@
         }
     });
 
-    // Кнопки управления
+    // Управление с телефона (тач события)
+    document.getElementById('leftBtn').addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        leftPressed = true;
+        if (gameActive && soundEnabled) {
+            playSound('tractor');
+        }
+    });
+    
+    document.getElementById('leftBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        leftPressed = false;
+        if (sounds.tractor) {
+            sounds.tractor.pause();
+            sounds.tractor.currentTime = 0;
+        }
+    });
+    
+    document.getElementById('leftBtn').addEventListener('touchcancel', (e) => {
+        e.preventDefault();
+        leftPressed = false;
+        if (sounds.tractor) {
+            sounds.tractor.pause();
+            sounds.tractor.currentTime = 0;
+        }
+    });
+
+    document.getElementById('rightBtn').addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        rightPressed = true;
+        if (gameActive && soundEnabled) {
+            playSound('tractor');
+        }
+    });
+    
+    document.getElementById('rightBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        rightPressed = false;
+        if (sounds.tractor) {
+            sounds.tractor.pause();
+            sounds.tractor.currentTime = 0;
+        }
+    });
+    
+    document.getElementById('rightBtn').addEventListener('touchcancel', (e) => {
+        e.preventDefault();
+        rightPressed = false;
+        if (sounds.tractor) {
+            sounds.tractor.pause();
+            sounds.tractor.currentTime = 0;
+        }
+    });
+
+    // Мышь (для компьютера)
     document.getElementById('leftBtn').addEventListener('mousedown', () => {
         leftPressed = true;
-        if (gameActive && soundEnabled && !sounds.tractor.playing) {
+        if (gameActive && soundEnabled) {
             playSound('tractor');
         }
     });
@@ -833,7 +950,7 @@
 
     document.getElementById('rightBtn').addEventListener('mousedown', () => {
         rightPressed = true;
-        if (gameActive && soundEnabled && !sounds.tractor.playing) {
+        if (gameActive && soundEnabled) {
             playSound('tractor');
         }
     });
@@ -854,7 +971,8 @@
     });
 
     // Сброс игры
-    document.getElementById('restartBtn').addEventListener('click', () => {
+    document.getElementById('restartBtn').addEventListener('click', (e) => {
+        e.preventDefault();
         score = 0;
         lives = 5;
         shelfSpeed = 2.5;
@@ -873,7 +991,33 @@
         speedValue.textContent = shelfSpeed.toFixed(1);
         canvas.style.backgroundColor = '#ffedd4';
         
-        // Перезапускаем музыку
+        stopAllSounds();
+        if (soundEnabled) {
+            playSound('song');
+        }
+    });
+
+    // Сброс для тач устройств
+    document.getElementById('restartBtn').addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        score = 0;
+        lives = 5;
+        shelfSpeed = 2.5;
+        tractor.x = 350;
+        gameActive = true;
+        gameOverMessage.style.display = 'none';
+        shelves = [];
+        particles = [];
+
+        for (let i = 0; i < 8; i++) {
+            shelves.push(createShelf());
+        }
+
+        updateScore();
+        updateLives();
+        speedValue.textContent = shelfSpeed.toFixed(1);
+        canvas.style.backgroundColor = '#ffedd4';
+        
         stopAllSounds();
         if (soundEnabled) {
             playSound('song');
@@ -887,18 +1031,30 @@
         }
     }, { passive: false });
 
+    // Защита от скролла на телефоне
+    document.addEventListener('touchmove', (e) => {
+        if (e.target === canvas || e.target.classList.contains('arrow-btn')) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
     // Инициализация
     initSounds();
     updateScore();
     updateLives();
     speedValue.textContent = shelfSpeed.toFixed(1);
     
-    // Запускаем фоновую музыку при клике (нужно для автовоспроизведения)
-    document.addEventListener('click', () => {
+    // Запускаем фоновую музыку при первом касании/клике
+    function startMusic() {
         if (gameActive && soundEnabled && sounds.song.paused) {
             playSound('song');
         }
-    }, { once: true });
+        document.removeEventListener('click', startMusic);
+        document.removeEventListener('touchstart', startMusic);
+    }
+    
+    document.addEventListener('click', startMusic);
+    document.addEventListener('touchstart', startMusic);
     
     gameLoop();
 
